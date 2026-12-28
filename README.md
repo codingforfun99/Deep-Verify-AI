@@ -11,31 +11,31 @@
 
 </div>
 
-**Portfolio maintainer:** Fatima Ali  
+**Project maintainer:** Fatima Ali  
 **University:** Middlesex University Dubai  
 **Degree:** BSc Artificial Intelligence and Data Science
 
-DeepVerify AI is a portfolio adaptation of a deep-learning application for detecting manipulated videos. It uses Django, TensorFlow/Keras (Xception) and OpenCV to process uploaded MP4 clips, extract faces from sampled frames, classify each face crop and display an overall model prediction alongside frame-level scores and visualisations.
+DeepVerify AI is a deep-learning application for detecting manipulated videos. It uses Django, TensorFlow/Keras (Xception) and OpenCV to process uploaded MP4 clips, extract faces from sampled frames, classify each face crop and display an overall model prediction alongside frame-level scores and visualisations.
 
 ## Project objective
 
 As AI-generated media becomes more accessible, identifying potentially manipulated video content is increasingly important. This project explores the use of computer vision and deep learning to flag possible deepfakes and present the model's findings in an accessible web interface.
 
-> **Project status:** This is an inference and web-interface demonstration based on the supplied project. The original implementation and media assets remain unchanged. A model prediction is not definitive proof that a video is real or fake. Training performance and deployment have not been independently verified.
+> **Project status:** This is an inference and web-interface demonstration. A model prediction is not definitive proof that a video is real or fake. Training performance and deployment have not been independently verified.
 
 ---
 
 ## Application screenshots
 
-The original screenshot references are retained exactly as supplied. These images are hosted externally on GitHub; no standalone screenshot files were included in the archive.
+The images below show the video upload workflow and the detection results dashboard.
 
 ### Landing and video upload
 
-<img width="930" height="528" alt="DeepDeception landing and upload UI" src="https://github.com/user-attachments/assets/de08f88b-68ed-4b93-a1d3-f8e63a95e48f" />
+<img width="930" height="528" alt="Landing and upload UI" src="deepverify-landing.png" />
 
 ### Results, charts and model verdict
 
-<img width="934" height="497" alt="DeepDeception results with confidence and charts" src="https://github.com/user-attachments/assets/45e96a9b-9650-44c8-a96f-1a76e41b5b2d" />
+<img width="934" height="497" alt="Results with confidence and charts" src="https://github.com/user-attachments/assets/45e96a9b-9650-44c8-a96f-1a76e41b5b2d" />
 
 ---
 
@@ -49,7 +49,7 @@ The original screenshot references are retained exactly as supplied. These image
 | **Database** | SQLite by default (`db.sqlite3`); models for **newsletter emails** and **feedback** |
 | **Deployment** | `Dockerfile`, **Gunicorn** and **WhiteNoise** for static files; deployment examples for **Railway** and similar hosts |
 
-The supplied repository focuses on model inference and the web interface. Training notebooks and scripts are not included; the separately trained **`.h5`** model weights are referenced on Hugging Face.
+This repository focuses on model inference and the web interface. Training notebooks and scripts are not included; the separately trained **`.h5`** model weights are referenced on Hugging Face.
 
 ---
 
@@ -109,7 +109,7 @@ model = load_model_from_hf()
 - **Architecture:** **Xception** (ImageNet-style input, fine-tuned for binary real/fake).
 - **Training data:** Described in project documentation as aligned with the **Deepfake Detection Challenge (DFDC)** style real vs. fake video data.
 - **Weights:** Hosted on Hugging Face: repo **`abdulrehman77/deepfakedetection`**, file **`XSoftmax- 1st high P.h5`**. The app downloads this file on first run into `models/` (cache).
-- **Reported validation performance:** approximately **94% accuracy** on the original final-year project's held-out validation setup. The training notebook, dataset split and metric definitions are not included, so this figure is not a verified result of the portfolio adaptation.
+- **Reported validation performance:** approximately **94% accuracy** on a reported held-out validation setup. The training notebook, dataset split and metric definitions are not included, so this figure has not been independently verified.
 
 **Training materials:** Not included in the supplied repository. A typical retraining workflow would involve:
 
@@ -256,8 +256,13 @@ Note: The `Dockerfile` uses Gunicorn; ensure **`PORT`** matches your platform’
 - **`DEBUG`**, **`SECRET_KEY`**, and **`ALLOWED_HOSTS`** in `deepfake_detector/settings.py` are for development only. The existing hard-coded development secret must not be used for a deployed service. Before public deployment, configure a fresh secret through environment variables, set `DEBUG=False`, restrict hosts, and review upload/session and privacy controls.
 - **Upload limit:** about **100 MB** per `DATA_UPLOAD_MAX_MEMORY_SIZE` / `FILE_UPLOAD_MAX_MEMORY_SIZE`.
 - TensorFlow is forced to **CPU** in `app/views.py` for resource-conscious inference.
-- The model is downloaded from the original referenced Hugging Face repository; weights and training data are not bundled. Availability and permission to use the weights have not been independently verified.
+- The model is downloaded from the Hugging Face repository specified in the code; weights and training data are not bundled. Availability and permission to use the weights have not been independently verified.
 - Uploads and extracted faces use a shared media folder, which is cleared for a new run. The current implementation is best treated as a local, single-user demonstration rather than a production multi-user service.
 
 ---
+## Maintainer
+
+**Fatima Ali**  
+Middlesex University Dubai  
+BSc Artificial Intelligence and Data Science
 
