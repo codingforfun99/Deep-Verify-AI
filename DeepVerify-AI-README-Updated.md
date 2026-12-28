@@ -266,6 +266,3 @@ Note: The `Dockerfile` uses Gunicorn; ensure **`PORT`** matches your platform’
 Middlesex University Dubai  
 BSc Artificial Intelligence and Data Science
 
-## Licence and usage
-
-No standalone licence file is currently included. Check the rights and applicable terms for the model weights and media before redistributing or deploying the application.
