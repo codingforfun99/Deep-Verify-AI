@@ -261,18 +261,3 @@ Note: The `Dockerfile` uses Gunicorn; ensure **`PORT`** matches your platform’
 
 ---
 
-## Credits and academic context
-
-**Portfolio adaptation and revised documentation:** Fatima Ali — Middlesex University Dubai.
-
-**Original project:** DeepDeception, a final-year project at Bahria University, credited in the supplied README to:
-
-- Muhammad Salman Khan
-- AbdurRehman
-- Maheen Sheikh
-
-The source implementation, application branding, model reference, media assets and original screenshot links are retained unchanged. The supplied archive does not include a standalone licence and the UI contains an all-rights-reserved notice. Confirm permission from the original rights holders, including for any model weights and media, before publishing or redistributing publicly.
-
-## Acknowledgements
-
-The original project documentation identifies deepfake research and the Deepfake Detection Challenge (DFDC) as influences on the model design. Xception is credited to its architecture authors through Keras Applications.
